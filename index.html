@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNP Gen-Z Students | Refining Bangladesh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #006A4E 0%, #00563E 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #006A4E;
+            font-size: 1.2rem;
+            border: 3px solid #F42A41;
+        }
+
+        .org-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #F42A41;
+        }
+
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0, 106, 78, 0.9), rgba(0, 86, 62, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23006A4E" width="1200" height="600"/><circle fill="%23F42A41" opacity="0.1" cx="200" cy="100" r="150"/><circle fill="%23F42A41" opacity="0.1" cx="1000" cy="400" r="200"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #F42A41;
+            font-weight: 600;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            animation: fadeIn 1.5s;
+        }
+
+        .cta-button {
+            background: #F42A41;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(244, 42, 65, 0.4);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #006A4E;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #F42A41;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, #006A4E 0%, #00563E 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .mission-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #F42A41;
+        }
+
+        .mission-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #F42A41;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #006A4E, #00563E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #006A4E;
+        }
+
+        .value-card p {
+            color: #666;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #F42A41 0%, #C41F33 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .quote-section {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .quote-box {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #006A4E;
+            line-height: 1.8;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 5rem;
+            color: #F42A41;
+            position: absolute;
+            top: -20px;
+            left: 0;
+        }
+
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .initiative-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .initiative-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .initiative-image {
+            height: 200px;
+            background: linear-gradient(135deg, #006A4E 0%, #00563E 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .initiative-content {
+            padding: 1.5rem;
+        }
+
+        .initiative-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #006A4E;
+        }
+
+        .initiative-content p {
+            color: #666;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #006A4E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: #F42A41;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">BNP</div>
+                <div class="org-name">Gen-Z Students Initiative</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#values">Values</a></li>
+                    <li><a href="#initiatives">Initiatives</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Building Tomorrow's Bangladesh</h1>
+        <div class="tagline">Blood Group: Bangladeshi 🇧🇩</div>
+        <p>A Gen-Z movement dedicated to refining and developing Bangladesh across all aspects - from education to economy, from technology to tradition.</p>
+        <a href="#mission" class="cta-button">Join Our Movement</a>
+    </section>
+
+    <section class="section" id="mission">
+        <h2 class="section-title">Our Mission & Vision</h2>
+        <div class="mission-box">
+            <h3>🎯 Our Objective</h3>
+            <p>To refine Bangladesh and develop it on all aspects - creating a nation where innovation meets tradition, where every citizen has the opportunity to thrive, and where the voice of Gen-Z shapes a progressive future rooted in democratic values.</p>
+        </div>
+        <div class="mission-box">
+            <h3>💉 Our Motto</h3>
+            <p><strong>Blood Group: Bangladeshi</strong> - Beyond all divisions, we are united by our love for Bangladesh. Our identity transcends politics, religion, and region. We are Bangladeshi first, and we bleed green and red.</p>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-box">
+            We dream of a Bangladesh where democracy flourishes, where youth drive innovation, and where every citizen contributes to a prosperous, inclusive future. This is not just our vision - this is our commitment.
+        </div>
+    </section>
+
+    <section class="section" id="values">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon">🎓</div>
+                <h4>Education First</h4>
+                <p>Empowering students with quality education and modern skills to compete globally while preserving our cultural heritage.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">💼</div>
+                <h4>Economic Progress</h4>
+                <p>Creating opportunities for entrepreneurship, job creation, and sustainable economic development for all Bangladeshis.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">🌱</div>
+                <h4>Environmental Care</h4>
+                <p>Protecting our natural resources and building a sustainable future through green initiatives and climate action.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">🤝</div>
+                <h4>Social Unity</h4>
+                <p>Bridging divides and fostering inclusivity across all communities, religions, and backgrounds in Bangladesh.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">⚖️</div>
+                <h4>Democratic Values</h4>
+                <p>Upholding democratic principles, human rights, and ensuring every voice is heard in shaping our nation's future.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">💡</div>
+                <h4>Innovation & Tech</h4>
+                <p>Embracing technology and innovation to transform Bangladesh into a digital leader in South Asia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">64</div>
+                <div class="stat-label">Districts Covered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Educational Programs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Community Projects</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="initiatives">
+        <h2 class="section-title">Our Key Initiatives</h2>
+        <div class="initiatives-grid">
+            <div class="initiative-card">
+                <div class="initiative-image">📚</div>
+                <div class="initiative-content">
+                    <h4>Digital Education Drive</h4>
+                    <p>Providing free digital literacy programs and technology training to students across Bangladesh.</p>
+                </div>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-image">🏥</div>
+                <div class="initiative-content">
+                    <h4>Health Awareness Campaigns</h4>
+                    <p>Organizing health camps and awareness programs in rural areas to ensure healthcare access for all.</p>
+                </div>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-image">🌳</div>
+                <div class="initiative-content">
+                    <h4>Green Bangladesh Project</h4>
+                    <p>Tree plantation drives and environmental conservation efforts to protect our natural heritage.</p>
+                </div>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-image">🎤</div>
+                <div class="initiative-content">
+                    <h4>Youth Leadership Forums</h4>
+                    <p>Developing next-generation leaders through workshops, seminars, and mentorship programs.</p>
+                </div>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-image">🏆</div>
+                <div class="initiative-content">
+                    <h4>Skills Development</h4>
+                    <p>Vocational training and skill-building programs to enhance employability and entrepreneurship.</p>
+                </div>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-image">🤲</div>
+                <div class="initiative-content">
+                    <h4>Community Service</h4>
+                    <p>Regular volunteer activities supporting underprivileged communities and disaster relief efforts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" style="background: #f8f9fa; margin-top: 3rem; padding: 4rem 2rem;">
+        <h2 class="section-title">Get Involved</h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #666;">Join thousands of Gen-Z students who are actively shaping Bangladesh's future. Together, we can make a difference.</p>
+            <button class="cta-button">Become a Member</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logos">
+                <div class="footer-logo" style="background: linear-gradient(135deg, #006A4E, #00563E); color: white;">🇧🇩</div>
+                <div class="footer-logo" style="background: #F42A41; color: white;">BNP</div>
+            </div>
+            <p style="margin-bottom: 1rem; font-size: 1.1rem;">Building a Better Bangladesh - One Student at a Time</p>
+            <div class="social-links">
+                <a href="#" class="social-link">f</a>
+                <a href="#" class="social-link">t</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">y</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">&copy; 2026 BNP Gen-Z Students Initiative. All rights reserved.</p>
+            <p style="opacity: 0.7; margin-top: 0.5rem;">Blood Group: Bangladeshi 🇧🇩</p>
+        </div>
+    </footer>
+</body>
+</html>
